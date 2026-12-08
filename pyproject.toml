@@ -115,7 +115,9 @@ manylinux-aarch64-image = "manylinux_2_28"
 environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }
 
 [[tool.cibuildwheel.overrides]]
-# Homebrew OpenSSL on Apple Silicon requires macOS 14.0+.  Any arm64 wheel
-# that bundles OpenSSL dylibs must match or exceed that minimum.
+# The arm64 wheel bundles Homebrew's OpenSSL dylibs, whose minimum macOS
+# follows the runner image: Homebrew bottles on the macos-15 runner (see
+# release.yml) require macOS 15.0+, and delocate rejects a lower target.
+# Bump this together with the runner.
 select = "*-macosx_arm64"
-environment = { MACOSX_DEPLOYMENT_TARGET = "14.0" }
+environment = { MACOSX_DEPLOYMENT_TARGET = "15.0" }
