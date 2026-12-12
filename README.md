@@ -1,7 +1,7 @@
 # libpcapng
 
-C library (with Python bindings) for reading, writing, and capturing network
-traffic in the [pcapng](https://github.com/pcapng/pcapng) file format.
+libpcapng – A fast, cross-platform C library for packet capture, [PCAPNG](https://github.com/pcapng/pcapng)
+processing, protocol dissection, filtering and network traffic analysis.
 
 ## Features
 
